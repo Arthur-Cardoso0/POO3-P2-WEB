@@ -15,8 +15,8 @@ export default function Login() {
   const destino = (useLocation().state as { de?: string } | null)?.de ?? '/admin';
 
   const form = useFormulario({ email: '', senha: '' }, loginSchema, async (dados) => {
-    await login(dados.email, dados.senha);
-    navegar(destino, { replace: true });
+    const logado = await login(dados.email, dados.senha);
+    navegar(logado.deveTrocarSenha ? '/trocar-senha' : destino, { replace: true });
   });
 
   if (usuario) return <Navigate to="/admin" replace />;

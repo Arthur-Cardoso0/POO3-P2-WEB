@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 
 export default function AdminLayout() {
@@ -10,7 +10,8 @@ export default function AdminLayout() {
       <div className="admin-topo">
         <h1>Painel</h1>
         <p className="dica">
-          {usuario?.nome} ({usuario?.perfil === 'ADMIN' ? 'administrador' : 'operador'}){' '}
+          {usuario?.nome} ({usuario?.perfil === 'ADMIN' ? 'administrador' : 'operador'}) ·{' '}
+          <Link to="/trocar-senha">Alterar senha</Link> ·{' '}
           <button
             className="btn btn-link"
             onClick={() => {
@@ -27,6 +28,7 @@ export default function AdminLayout() {
         <NavLink to="/admin/produtos">Produtos</NavLink>
         <NavLink to="/admin/mensagens">Mensagens</NavLink>
         {usuario?.perfil === 'ADMIN' && <NavLink to="/admin/relatorios">Relatórios</NavLink>}
+        {usuario?.perfil === 'ADMIN' && <NavLink to="/admin/usuarios">Usuários</NavLink>}
       </nav>
       <Outlet />
     </>

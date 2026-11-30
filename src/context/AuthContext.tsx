@@ -7,7 +7,8 @@ import type { Usuario } from '../api/types';
 interface AuthContexto {
   usuario: Usuario | null;
   carregando: boolean;
-  login(email: string, senha: string): Promise<void>;
+  login(email: string, senha: string): Promise<Usuario>;
+  trocarSenha(senhaAtual: string, novaSenha: string): Promise<void>;
   logout(): void;
 }
 
@@ -40,6 +41,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     tokenStore.set(r.token);
     setUsuario(r.usuario);
+    return r.usuario;
+  }, []);
+
+  const trocarSenha = useCallback(async (senhaAtual: string, novaSenha: string) => {
+    const r = await api<{ token: string; usuario: Usuario }>('/auth/senha', {
+      method: 'PATCH',
+      auth: true,
+      body: { senhaAtual, novaSenha },
+    });
+    tokenStore.set(r.token); // novo token, já sem a marca de senha provisória
+    setUsuario(r.usuario);
   }, []);
 
   const logout = useCallback(() => {
@@ -48,8 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const valor = useMemo(
-    () => ({ usuario, carregando, login, logout }),
-    [usuario, carregando, login, logout],
+    () => ({ usuario, carregando, login, trocarSenha, logout }),
+    [usuario, carregando, login, trocarSenha, logout],
   );
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }

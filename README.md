@@ -28,7 +28,8 @@ A API precisa estar rodando e com `FRONTEND_URL=http://localhost:3000` no `.env`
 | `/` catálogo (busca, categoria, paginação na URL) · `/produtos/:id` · `/carrinho` · `/contato` | público |
 | `/login` | público |
 | `/admin` (pedidos), `/admin/produtos`, `/admin/mensagens` | logado (admin ou operador) |
-| `/admin/relatorios` | só ADMIN |
+| `/admin/relatorios`, `/admin/usuarios` | só ADMIN |
+| `/trocar-senha` | logado (obrigatória para quem entrou com senha provisória) |
 
 Layout responsivo (celular e computador), com suporte a modo escuro.
 

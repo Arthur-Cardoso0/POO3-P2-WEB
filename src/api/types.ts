@@ -7,6 +7,8 @@ export interface Usuario {
   nome: string;
   email: string;
   perfil: Perfil;
+  /** true enquanto o usuário usa uma senha provisória */
+  deveTrocarSenha: boolean;
 }
 
 export interface Categoria {
