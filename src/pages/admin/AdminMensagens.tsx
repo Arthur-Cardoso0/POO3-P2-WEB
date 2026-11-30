@@ -10,7 +10,11 @@ export default function AdminMensagens() {
   const [pagina, setPagina] = useState(1);
   const [erroAcao, setErroAcao] = useState<string | null>(null);
   const { dados, carregando, erro, recarregar } = useFetch(
-    (s) => api<Paginado<Mensagem>>(`/mensagens?pagina=${pagina}&limite=10`, { auth: true, signal: s }),
+    (s) =>
+      api<Paginado<Mensagem>>(`/mensagens?pagina=${pagina}&limite=10`, {
+        auth: true,
+        signal: s,
+      }),
     [pagina],
   );
 
@@ -25,9 +29,19 @@ export default function AdminMensagens() {
   }
 
   return (
-    <Estado carregando={carregando && !dados} erro={erro} onTentarNovamente={recarregar}>
-      {erroAcao && <p className="alerta alerta-erro" role="alert">{erroAcao}</p>}
-      {dados && dados.itens.length === 0 && <p className="vazio">Nenhuma mensagem.</p>}
+    <Estado
+      carregando={carregando && !dados}
+      erro={erro}
+      onTentarNovamente={recarregar}
+    >
+      {erroAcao && (
+        <p className="alerta alerta-erro" role="alert">
+          {erroAcao}
+        </p>
+      )}
+      {dados && dados.itens.length === 0 && (
+        <p className="vazio">Nenhuma mensagem.</p>
+      )}
       <ul className="lista-cartoes">
         {dados?.itens.map((m) => (
           <li key={m.id} className={`cartao-linha${m.lida ? ' lida' : ''}`}>
@@ -37,11 +51,24 @@ export default function AdminMensagens() {
             </div>
             <p className="dica">{m.email}</p>
             <p>{m.texto}</p>
-            {!m.lida && <button className="btn btn-secundario" onClick={() => marcarLida(m.id)}>Marcar como lida</button>}
+            {!m.lida && (
+              <button
+                className="btn btn-secundario"
+                onClick={() => marcarLida(m.id)}
+              >
+                Marcar como lida
+              </button>
+            )}
           </li>
         ))}
       </ul>
-      {dados && <Paginacao pagina={dados.pagina} totalPaginas={dados.totalPaginas} onChange={setPagina} />}
+      {dados && (
+        <Paginacao
+          pagina={dados.pagina}
+          totalPaginas={dados.totalPaginas}
+          onChange={setPagina}
+        />
+      )}
     </Estado>
   );
 }

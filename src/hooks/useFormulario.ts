@@ -19,7 +19,7 @@ function errosPorCampo(erro: z.ZodError): Record<string, string> {
 export function useFormulario<TForm extends object, TSaida>(
   inicial: TForm,
   schema: z.ZodType<TSaida>,
-  aoEnviar: (dados: TSaida) => Promise<void>,
+  aoEnviar: (dados: TSaida, redefinir: () => void) => Promise<void>,
 ) {
   const [valores, setValores] = useState<TForm>(inicial);
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -29,7 +29,7 @@ export function useFormulario<TForm extends object, TSaida>(
   function definir<K extends keyof TForm>(campo: K, valor: TForm[K]) {
     setValores((v) => ({ ...v, [campo]: valor }));
     setErros((e) => {
-      if (!(campo as string in e)) return e;
+      if (!((campo as string) in e)) return e;
       const { [campo as string]: _removido, ...resto } = e;
       return resto;
     });
@@ -46,7 +46,7 @@ export function useFormulario<TForm extends object, TSaida>(
     setErros({});
     setEnviando(true);
     try {
-      await aoEnviar(resultado.data);
+      await aoEnviar(resultado.data, () => redefinir());
     } catch (erro) {
       setErroGeral(mensagemDeErro(erro));
     } finally {

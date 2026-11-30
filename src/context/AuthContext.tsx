@@ -1,5 +1,11 @@
 import {
-  createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
 } from 'react';
 import { api, tokenStore } from '../api/client';
 import type { Usuario } from '../api/types';
@@ -44,15 +50,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r.usuario;
   }, []);
 
-  const trocarSenha = useCallback(async (senhaAtual: string, novaSenha: string) => {
-    const r = await api<{ token: string; usuario: Usuario }>('/auth/senha', {
-      method: 'PATCH',
-      auth: true,
-      body: { senhaAtual, novaSenha },
-    });
-    tokenStore.set(r.token); // novo token, já sem a marca de senha provisória
-    setUsuario(r.usuario);
-  }, []);
+  const trocarSenha = useCallback(
+    async (senhaAtual: string, novaSenha: string) => {
+      const r = await api<{ token: string; usuario: Usuario }>('/auth/senha', {
+        method: 'PATCH',
+        auth: true,
+        body: { senhaAtual, novaSenha },
+      });
+      tokenStore.set(r.token); // novo token, já sem a marca de senha provisória
+      setUsuario(r.usuario);
+    },
+    [],
+  );
 
   const logout = useCallback(() => {
     tokenStore.clear();

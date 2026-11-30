@@ -33,14 +33,21 @@ export default function Catalogo() {
   }
 
   useEffect(() => {
-    if (textoAtrasado !== busca) atualizar({ busca: textoAtrasado, pagina: '' });
+    if (textoAtrasado !== busca)
+      atualizar({ busca: textoAtrasado, pagina: '' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [textoAtrasado]);
 
-  const categorias = useFetch((s) => api<Categoria[]>('/categorias', { signal: s }), []);
+  const categorias = useFetch(
+    (s) => api<Categoria[]>('/categorias', { signal: s }),
+    [],
+  );
   const produtos = useFetch(
     (s) => {
-      const qs = new URLSearchParams({ pagina: String(pagina), limite: String(POR_PAGINA) });
+      const qs = new URLSearchParams({
+        pagina: String(pagina),
+        limite: String(POR_PAGINA),
+      });
       if (busca) qs.set('busca', busca);
       if (categoria) qs.set('categoriaId', categoria);
       return api<Paginado<Produto>>(`/produtos?${qs}`, { signal: s });
@@ -62,7 +69,10 @@ export default function Catalogo() {
           onChange={(e) => setTexto(e.target.value)}
         />
         <div className="chips" role="group" aria-label="Categorias">
-          <button className={`chip${!categoria ? ' ativo' : ''}`} onClick={() => atualizar({ categoria: '', pagina: '' })}>
+          <button
+            className={`chip${!categoria ? ' ativo' : ''}`}
+            onClick={() => atualizar({ categoria: '', pagina: '' })}
+          >
             Todas
           </button>
           {categorias.dados?.map((c) => (
@@ -77,12 +87,18 @@ export default function Catalogo() {
         </div>
       </div>
 
-      <Estado carregando={produtos.carregando && !produtos.dados} erro={produtos.erro} onTentarNovamente={produtos.recarregar}>
+      <Estado
+        carregando={produtos.carregando && !produtos.dados}
+        erro={produtos.erro}
+        onTentarNovamente={produtos.recarregar}
+      >
         {produtos.dados && produtos.dados.itens.length === 0 ? (
           <p className="vazio">Nenhum produto encontrado.</p>
         ) : (
           <div className={`grade${produtos.carregando ? ' atualizando' : ''}`}>
-            {produtos.dados?.itens.map((p) => <CartaoProduto key={p.id} produto={p} />)}
+            {produtos.dados?.itens.map((p) => (
+              <CartaoProduto key={p.id} produto={p} />
+            ))}
           </div>
         )}
         {produtos.dados && (

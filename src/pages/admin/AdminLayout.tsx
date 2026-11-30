@@ -10,7 +10,8 @@ export default function AdminLayout() {
       <div className="admin-topo">
         <h1>Painel</h1>
         <p className="dica">
-          {usuario?.nome} ({usuario?.perfil === 'ADMIN' ? 'administrador' : 'operador'}) ·{' '}
+          {usuario?.nome} (
+          {usuario?.perfil === 'ADMIN' ? 'administrador' : 'operador'}) ·{' '}
           <Link to="/trocar-senha">Alterar senha</Link> ·{' '}
           <button
             className="btn btn-link"
@@ -24,11 +25,17 @@ export default function AdminLayout() {
         </p>
       </div>
       <nav className="abas" aria-label="Painel">
-        <NavLink to="/admin" end>Pedidos</NavLink>
+        <NavLink to="/admin" end>
+          Pedidos
+        </NavLink>
         <NavLink to="/admin/produtos">Produtos</NavLink>
         <NavLink to="/admin/mensagens">Mensagens</NavLink>
-        {usuario?.perfil === 'ADMIN' && <NavLink to="/admin/relatorios">Relatórios</NavLink>}
-        {usuario?.perfil === 'ADMIN' && <NavLink to="/admin/usuarios">Usuários</NavLink>}
+        {usuario?.perfil === 'ADMIN' && (
+          <NavLink to="/admin/relatorios">Relatórios</NavLink>
+        )}
+        {usuario?.perfil === 'ADMIN' && (
+          <NavLink to="/admin/usuarios">Usuários</NavLink>
+        )}
       </nav>
       <Outlet />
     </>

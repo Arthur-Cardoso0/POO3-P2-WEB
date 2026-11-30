@@ -4,7 +4,11 @@ interface Props {
   rotulo: string;
   erro?: string;
   dica?: string;
-  children: (ids: { id: string; 'aria-invalid': boolean; 'aria-describedby'?: string }) => ReactNode;
+  children: (ids: {
+    id: string;
+    'aria-invalid': boolean;
+    'aria-describedby'?: string;
+  }) => ReactNode;
   id: string;
 }
 
@@ -14,9 +18,15 @@ export default function Campo({ rotulo, erro, dica, children, id }: Props) {
   return (
     <div className={`campo${erro ? ' campo-erro' : ''}`}>
       <label htmlFor={id}>{rotulo}</label>
-      {children({ id, 'aria-invalid': Boolean(erro), 'aria-describedby': descricaoId })}
+      {children({
+        id,
+        'aria-invalid': Boolean(erro),
+        'aria-describedby': descricaoId,
+      })}
       {(erro || dica) && (
-        <small id={descricaoId} className={erro ? 'msg-erro' : 'dica'}>{erro ?? dica}</small>
+        <small id={descricaoId} className={erro ? 'msg-erro' : 'dica'}>
+          {erro ?? dica}
+        </small>
       )}
     </div>
   );
