@@ -1,5 +1,11 @@
 import {
-  createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode,
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
 } from 'react';
 import type { Produto } from '../api/types';
 
@@ -44,30 +50,51 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const adicionar = useCallback((produto: Produto, quantidade = 1) => {
     setItens((atual) => {
       const resumo = {
-        id: produto.id, nome: produto.nome, preco: produto.preco,
-        estoque: produto.estoque, imagemUrl: produto.imagemUrl,
+        id: produto.id,
+        nome: produto.nome,
+        preco: produto.preco,
+        estoque: produto.estoque,
+        imagemUrl: produto.imagemUrl,
       };
       const existente = atual.find((i) => i.produto.id === produto.id);
       if (!existente) {
-        return [...atual, { produto: resumo, quantidade: Math.min(quantidade, produto.estoque) }];
+        return [
+          ...atual,
+          {
+            produto: resumo,
+            quantidade: Math.min(quantidade, produto.estoque),
+          },
+        ];
       }
       return atual.map((i) =>
         i.produto.id === produto.id
-          ? { produto: resumo, quantidade: Math.min(i.quantidade + quantidade, produto.estoque) }
+          ? {
+              produto: resumo,
+              quantidade: Math.min(i.quantidade + quantidade, produto.estoque),
+            }
           : i,
       );
     });
   }, []);
 
-  const alterarQuantidade = useCallback((produtoId: number, quantidade: number) => {
-    setItens((atual) =>
-      atual.map((i) =>
-        i.produto.id === produtoId
-          ? { ...i, quantidade: Math.max(1, Math.min(quantidade, i.produto.estoque)) }
-          : i,
-      ),
-    );
-  }, []);
+  const alterarQuantidade = useCallback(
+    (produtoId: number, quantidade: number) => {
+      setItens((atual) =>
+        atual.map((i) =>
+          i.produto.id === produtoId
+            ? {
+                ...i,
+                quantidade: Math.max(
+                  1,
+                  Math.min(quantidade, i.produto.estoque),
+                ),
+              }
+            : i,
+        ),
+      );
+    },
+    [],
+  );
 
   const remover = useCallback((produtoId: number) => {
     setItens((atual) => atual.filter((i) => i.produto.id !== produtoId));
@@ -80,7 +107,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       itens,
       quantidadeTotal: itens.reduce((s, i) => s + i.quantidade, 0),
       total: itens.reduce((s, i) => s + i.quantidade * i.produto.preco, 0),
-      adicionar, alterarQuantidade, remover, limpar,
+      adicionar,
+      alterarQuantidade,
+      remover,
+      limpar,
     }),
     [itens, adicionar, alterarQuantidade, remover, limpar],
   );
@@ -89,6 +119,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCarrinho(): CartContexto {
   const ctx = useContext(Contexto);
-  if (!ctx) throw new Error('useCarrinho deve ser usado dentro de <CartProvider>');
+  if (!ctx)
+    throw new Error('useCarrinho deve ser usado dentro de <CartProvider>');
   return ctx;
 }

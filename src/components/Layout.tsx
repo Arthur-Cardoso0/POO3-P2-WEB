@@ -11,14 +11,23 @@ export default function Layout() {
     <>
       <header className="topo">
         <div className="container topo-conteudo">
-          <Link to="/" className="marca">🌿 {NOME_ORG}</Link>
+          <Link to="/" className="marca">
+            🌿 {NOME_ORG}
+          </Link>
           <nav className="menu" aria-label="Principal">
-            <NavLink to="/" end>Catálogo</NavLink>
+            <NavLink to="/" end>
+              Catálogo
+            </NavLink>
             <NavLink to="/contato">Contato</NavLink>
             <NavLink to="/carrinho">
-              Carrinho{quantidadeTotal > 0 && <span className="selo">{quantidadeTotal}</span>}
+              Carrinho
+              {quantidadeTotal > 0 && (
+                <span className="selo">{quantidadeTotal}</span>
+              )}
             </NavLink>
-            <NavLink to={usuario ? '/admin' : '/login'}>{usuario ? 'Painel' : 'Entrar'}</NavLink>
+            <NavLink to={usuario ? '/admin' : '/login'}>
+              {usuario ? 'Painel' : 'Entrar'}
+            </NavLink>
           </nav>
         </div>
       </header>
@@ -27,9 +36,17 @@ export default function Layout() {
       </main>
       <footer className="rodape">
         <div className="container">
-          <p>{NOME_ORG} — produtos naturais direto da fazenda. {INFO_FEIRA}</p>
-          <p>Site desenvolvido como projeto de extensão universitária (UNIFAN · POO III).</p>
-          <p>Coletamos apenas os dados necessários para atender seu pedido ou mensagem (LGPD).</p>
+          <p>
+            {NOME_ORG} — produtos naturais direto da fazenda. {INFO_FEIRA}
+          </p>
+          <p>
+            Site desenvolvido como projeto de extensão universitária (UNIFAN ·
+            POO III).
+          </p>
+          <p>
+            Coletamos apenas os dados necessários para atender seu pedido ou
+            mensagem (LGPD).
+          </p>
         </div>
       </footer>
     </>

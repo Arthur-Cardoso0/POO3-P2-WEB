@@ -70,7 +70,10 @@ export async function api<T>(caminho: string, opcoes: Opcoes = {}): Promise<T> {
 
   const dados: unknown = await resposta.json().catch(() => null);
   if (!resposta.ok) {
-    const corpo = (dados ?? {}) as { message?: string | string[]; code?: string };
+    const corpo = (dados ?? {}) as {
+      message?: string | string[];
+      code?: string;
+    };
     const mensagem = Array.isArray(corpo.message)
       ? corpo.message.join(' ')
       : (corpo.message ?? 'Erro inesperado.');

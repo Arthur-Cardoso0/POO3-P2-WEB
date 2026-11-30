@@ -39,7 +39,10 @@ export default function App() {
           </Route>
         </Route>
 
-        <Route path="*" element={<p className="vazio">Página não encontrada.</p>} />
+        <Route
+          path="*"
+          element={<p className="vazio">Página não encontrada.</p>}
+        />
       </Route>
     </Routes>
   );

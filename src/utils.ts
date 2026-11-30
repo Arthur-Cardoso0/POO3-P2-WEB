@@ -1,8 +1,14 @@
-const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const moeda = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
 export const formatarMoeda = (valor: number) => moeda.format(valor);
 
 export const formatarData = (iso: string) =>
-  new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  new Date(iso).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  });
 
 /** Aceita "12,50" ou "12.50". Retorna NaN se inválido. */
 export const paraNumero = (texto: string) => Number(texto.replace(',', '.'));
@@ -19,7 +25,10 @@ const ICONES: [RegExp, string][] = [
   [/cafe/, '☕'],
   [/compota|conserva|curtida/, '🫙'],
   [/pimenta|colorau/, '🌶️'],
-  [/cebolinha|salsinha|coentro|manjericao|alecrim|hortela|tomilho|salvia|louro|gengibre|acafrao/, '🌿'],
+  [
+    /cebolinha|salsinha|coentro|manjericao|alecrim|hortela|tomilho|salvia|louro|gengibre|acafrao/,
+    '🌿',
+  ],
   [/alho/, '🧄'],
   [/cebola/, '🧅'],
   [/milho/, '🌽'],
@@ -47,6 +56,9 @@ const ICONES: [RegExp, string][] = [
 ];
 
 export function emojiDoProduto(nome: string): string {
-  const texto = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const texto = nome
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
   return ICONES.find(([padrao]) => padrao.test(texto))?.[1] ?? '🧺';
 }

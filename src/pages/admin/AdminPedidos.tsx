@@ -19,7 +19,12 @@ const ROTULO_ACAO: Record<StatusPedido, string> = {
   ENTREGUE: 'Marcar como entregue',
   CANCELADO: 'Cancelar',
 };
-const STATUS: StatusPedido[] = ['PENDENTE', 'CONFIRMADO', 'ENTREGUE', 'CANCELADO'];
+const STATUS: StatusPedido[] = [
+  'PENDENTE',
+  'CONFIRMADO',
+  'ENTREGUE',
+  'CANCELADO',
+];
 
 export default function AdminPedidos() {
   const [pagina, setPagina] = useState(1);
@@ -39,10 +44,18 @@ export default function AdminPedidos() {
   );
 
   async function mudarStatus(pedido: Pedido, novo: StatusPedido) {
-    if (novo === 'CANCELADO' && !confirm(`Cancelar o pedido nº ${pedido.id}? O estoque será devolvido.`)) return;
+    if (
+      novo === 'CANCELADO' &&
+      !confirm(`Cancelar o pedido nº ${pedido.id}? O estoque será devolvido.`)
+    )
+      return;
     setErroAcao(null);
     try {
-      await api(`/pedidos/${pedido.id}/status`, { method: 'PATCH', auth: true, body: { status: novo } });
+      await api(`/pedidos/${pedido.id}/status`, {
+        method: 'PATCH',
+        auth: true,
+        body: { status: novo },
+      });
       recarregar();
     } catch (e) {
       setErroAcao(mensagemDeErro(e));
@@ -53,43 +66,94 @@ export default function AdminPedidos() {
     <>
       <div className="linha">
         <label htmlFor="f-status">Filtrar por status</label>
-        <select id="f-status" value={status} onChange={(e) => { setStatus(e.target.value as StatusPedido | ''); setPagina(1); }}>
+        <select
+          id="f-status"
+          value={status}
+          onChange={(e) => {
+            setStatus(e.target.value as StatusPedido | '');
+            setPagina(1);
+          }}
+        >
           <option value="">Todos</option>
-          {STATUS.map((s) => <option key={s} value={s}>{s}</option>)}
+          {STATUS.map((s) => (
+            <option key={s} value={s}>
+              {s}
+            </option>
+          ))}
         </select>
         <label htmlFor="f-retirada">Dia de retirada</label>
-        <select id="f-retirada" value={retirada} onChange={(e) => { setRetirada(e.target.value as DiaFeira | ''); setPagina(1); }}>
+        <select
+          id="f-retirada"
+          value={retirada}
+          onChange={(e) => {
+            setRetirada(e.target.value as DiaFeira | '');
+            setPagina(1);
+          }}
+        >
           <option value="">Todos</option>
           <option value="QUARTA">Quarta-feira</option>
           <option value="SABADO">Sábado</option>
         </select>
       </div>
-      {erroAcao && <p className="alerta alerta-erro" role="alert">{erroAcao}</p>}
-      <Estado carregando={carregando && !dados} erro={erro} onTentarNovamente={recarregar}>
-        {dados && dados.itens.length === 0 && <p className="vazio">Nenhum pedido.</p>}
+      {erroAcao && (
+        <p className="alerta alerta-erro" role="alert">
+          {erroAcao}
+        </p>
+      )}
+      <Estado
+        carregando={carregando && !dados}
+        erro={erro}
+        onTentarNovamente={recarregar}
+      >
+        {dados && dados.itens.length === 0 && (
+          <p className="vazio">Nenhum pedido.</p>
+        )}
         <ul className="lista-cartoes">
           {dados?.itens.map((p) => (
             <li key={p.id} className="cartao-linha">
               <div className="cartao-linha-topo">
                 <strong>Pedido nº {p.id}</strong>
-                <span className={`status status-${p.status.toLowerCase()}`}>{p.status}</span>
+                <span className={`status status-${p.status.toLowerCase()}`}>
+                  {p.status}
+                </span>
               </div>
-              <p>{p.clienteNome} · {p.clienteContato}</p>
-              <p className="dica">{formatarData(p.criadoEm)} · <strong>{formatarMoeda(p.total)}</strong></p>
-              <p>Retirada: <strong>{ROTULO_DIA[p.retirada]}</strong></p>
+              <p>
+                {p.clienteNome} · {p.clienteContato}
+              </p>
+              <p className="dica">
+                {formatarData(p.criadoEm)} ·{' '}
+                <strong>{formatarMoeda(p.total)}</strong>
+              </p>
+              <p>
+                Retirada: <strong>{ROTULO_DIA[p.retirada]}</strong>
+              </p>
               {p.observacao && <p className="dica">Obs.: {p.observacao}</p>}
-              <button className="btn btn-link" onClick={() => setAberto(aberto === p.id ? null : p.id)}>
-                {aberto === p.id ? 'Ocultar itens' : `Ver itens (${p.itens.length})`}
+              <button
+                className="btn btn-link"
+                onClick={() => setAberto(aberto === p.id ? null : p.id)}
+              >
+                {aberto === p.id
+                  ? 'Ocultar itens'
+                  : `Ver itens (${p.itens.length})`}
               </button>
               {aberto === p.id && (
                 <div className="tabela-rolavel">
                   <table>
-                    <thead><tr><th>Produto</th><th>Qtd</th><th>Unitário</th><th>Subtotal</th></tr></thead>
+                    <thead>
+                      <tr>
+                        <th>Produto</th>
+                        <th>Qtd</th>
+                        <th>Unitário</th>
+                        <th>Subtotal</th>
+                      </tr>
+                    </thead>
                     <tbody>
                       {p.itens.map((i) => (
                         <tr key={i.produtoId}>
-                          <td>{i.produtoNome}</td><td>{i.quantidade}</td>
-                          <td>{formatarMoeda(i.precoUnitario)}</td><td>{formatarMoeda(i.subtotal)}</td>
+                          <td>{i.produtoNome}</td>
+                          <td>{i.quantidade}</td>
+                          <td>{formatarMoeda(i.precoUnitario)}</td>
+                          <td>{formatarMoeda(i.subtotal)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -112,7 +176,13 @@ export default function AdminPedidos() {
             </li>
           ))}
         </ul>
-        {dados && <Paginacao pagina={dados.pagina} totalPaginas={dados.totalPaginas} onChange={setPagina} />}
+        {dados && (
+          <Paginacao
+            pagina={dados.pagina}
+            totalPaginas={dados.totalPaginas}
+            onChange={setPagina}
+          />
+        )}
       </Estado>
     </>
   );
