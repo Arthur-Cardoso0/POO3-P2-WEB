@@ -26,6 +26,7 @@ export function useFetch<T>(
     const controle = new AbortController();
     // Padrão de busca de dados: marcar "carregando" ao iniciar a requisição é intencional.
     // oxlint-disable-next-line react/set-state-in-effect
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setEstado((e) => ({ ...e, carregando: true, erro: null }));
     buscar(controle.signal)
       .then((dados) => setEstado({ dados, erro: null, carregando: false }))
