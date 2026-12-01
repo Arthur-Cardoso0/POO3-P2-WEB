@@ -9,6 +9,8 @@ npm install
 cp .env.example .env      # VITE_API_URL aponta para a API (padrão http://localhost:3333)
 npm run dev               # http://localhost:3000
 npm run build             # checagem de tipos + build de produção (pasta dist/)
+npm run lint              # ESLint (também há lint:oxlint)
+npm run format:check      # Prettier
 ```
 
 A API precisa estar rodando e com `FRONTEND_URL=http://localhost:3000` no `.env` dela (CORS).
