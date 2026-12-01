@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ovos caipiras">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f3e2c0"/></radialGradient>
+    <path id="egg" d="M0 -78 C46 -78 62 -4 62 28 C62 68 34 88 0 88 C-34 88 -62 68 -62 28 C-62 -4 -46 -78 0 -78Z"/>
+    <radialGradient id="c1" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff3de"/><stop offset=".45" stop-color="#eec894"/><stop offset="1" stop-color="#bf8a4c"/></radialGradient>
+    <radialGradient id="c2" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#f6dcb0"/><stop offset="1" stop-color="#cfa56c"/></radialGradient>
+    <radialGradient id="c3" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff0d6"/><stop offset=".45" stop-color="#e6bb80"/><stop offset="1" stop-color="#b57d3e"/></radialGradient>
+    <linearGradient id="palha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a863"/><stop offset="1" stop-color="#9c6a30"/></linearGradient>
+    <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="madeira" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="3" seed="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .05  0 0 0 .9 -.25" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/></filter>
+    <pattern id="pintas" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="9" cy="14" r="1.6" fill="#8a5a24" opacity=".55"/><circle cx="38" cy="8" r="1.2" fill="#8a5a24" opacity=".5"/><circle cx="26" cy="36" r="1.8" fill="#8a5a24" opacity=".5"/><circle cx="50" cy="44" r="1.3" fill="#8a5a24" opacity=".55"/><circle cx="12" cy="52" r="1.2" fill="#8a5a24" opacity=".45"/></pattern>
+    <clipPath id="cp"><path d="M150 395 Q150 500 250 508 L550 508 Q650 500 650 395Z"/></clipPath>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="508" rx="270" ry="24" fill="#4b3210" opacity=".35" filter="url(#sombra)"/>
+  <g>
+    <ellipse cx="268" cy="418" rx="58" ry="14" fill="#5a3a12" opacity=".4" filter="url(#sombra)"/>
+    <ellipse cx="400" cy="402" rx="58" ry="14" fill="#5a3a12" opacity=".4" filter="url(#sombra)"/>
+    <ellipse cx="540" cy="418" rx="58" ry="14" fill="#5a3a12" opacity=".4" filter="url(#sombra)"/>
+  </g>
+  <g transform="translate(255 335)"><use href="#egg" fill="url(#c1)"/><use href="#egg" fill="url(#pintas)"/><ellipse cx="-24" cy="-14" rx="10" ry="30" fill="#fff" opacity=".55" transform="rotate(12 -24 -14)"/></g>
+  <g transform="translate(400 318)"><use href="#egg" fill="url(#c2)"/><use href="#egg" fill="url(#pintas)" opacity=".7"/><ellipse cx="-24" cy="-14" rx="10" ry="30" fill="#fff" opacity=".6" transform="rotate(12 -24 -14)"/></g>
+  <g transform="translate(545 335)"><use href="#egg" fill="url(#c3)"/><use href="#egg" fill="url(#pintas)"/><ellipse cx="-24" cy="-14" rx="10" ry="30" fill="#fff" opacity=".5" transform="rotate(12 -24 -14)"/></g>
+  <path d="M150 395 Q150 500 250 508 L550 508 Q650 500 650 395Z" fill="url(#palha)"/>
+  <g clip-path="url(#cp)"><rect x="140" y="380" width="520" height="140" fill="#fff" filter="url(#madeira)" opacity=".8"/>
+    <g stroke="#6e4a1f" stroke-width="2.5" opacity=".28"><path d="M170 440 H630"/><path d="M180 470 H620"/><path d="M215 495 H585"/></g></g>
+  <path d="M150 395 Q275 432 400 432 Q525 432 650 395 L650 376 Q525 412 400 412 Q275 412 150 376Z" fill="#b57d3d"/>
+  <path d="M150 376 Q275 412 400 412 Q525 412 650 376" stroke="#e5b878" stroke-width="3" fill="none" opacity=".7"/>
+</svg>
